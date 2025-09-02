@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Parquet & Rénovation | Pose de parquet, carrelage, placo, dressing sur mesure</title>
+    <meta name="description" content="Entreprise spécialisée dans la pose de parquet, carrelage, placo, dressing sur mesure et peinture. Devis gratuit en un clic.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#f97316',
+                        accent: '#0ea5e9'
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .floating-button {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(30, 64, 175, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(30, 64, 175, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(30, 64, 175, 0); }
+        }
+    </style>
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="bg-primary w-12 h-12 rounded-full flex items-center justify-center">
+                        <i class="fas fa-home text-white text-2xl"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-gray-800">Expert Rénovation</h1>
+                        <p class="text-xs text-gray-600">Parquet • Carrelage • Placo • Dressing • Peinture</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-2 md:gap-4">
+                    <button onclick="openContactModal('call')" class="bg-primary hover:bg-blue-800 text-white px-4 py-2 rounded-full flex items-center transition duration-300">
+                        <i class="fas fa-phone-alt mr-2"></i> Appelez-nous
+                    </button>
+                    <button onclick="openContactModal('email')" class="bg-accent hover:bg-sky-600 text-white px-4 py-2 rounded-full flex items-center transition duration-300">
+                        <i class="fas fa-envelope mr-2"></i> Email
+                    </button>
+                    <button onclick="openDevisModal()" class="bg-secondary hover:bg-orange-600 text-white px-4 py-2 rounded-full flex items-center transition duration-300">
+                        <i class="fas fa-file-invoice-dollar mr-2"></i> Devis Gratuit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-blue-800 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Expert en Rénovation Intérieure</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Parquet, carrelage, placo, dressing sur mesure et peinture. Qualité, rapidité et prix compétitif garantis.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openDevisModal()" class="bg-secondary hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-file-invoice-dollar mr-2"></i> Demander un devis gratuit
+                </button>
+                <button onclick="openContactModal('call')" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                    <i class="fas fa-phone-alt mr-2"></i> Nous appeler
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Nos Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 border border-gray-200 transition duration-300">
+                    <div class="bg-primary w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-border-all text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Pose de Parquet</h3>
+                    <p class="text-gray-600 mb-4">Installation professionnelle de parquet massif, stratifié ou contrecollé. Finition impeccable pour un résultat durable.</p>
+                    <button onclick="openDevisModal()" class="text-primary font-medium flex items-center">
+                        Demander un devis <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </button>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 border border-gray-200 transition duration-300">
+                    <div class="bg-primary w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-th-large text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Carrelage</h3>
+                    <p class="text-gray-600 mb-4">Pose de carrelage mural et au sol pour salles de bains, cuisines et autres pièces. Coupes précises et joints parfaits.</p>
+                    <button onclick="openDevisModal()" class="text-primary font-medium flex items-center">
+                        Demander un devis <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </button>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 border border-gray-200 transition duration-300">
+                    <div class="bg-primary w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-border-style text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Placo & Cloisons</h3>
+                    <p class="text-gray-600 mb-4">Installation de cloisons, doublages, plafonds suspendus et aménagements sur mesure en plaques de plâtre.</p>
+                    <button onclick="openDevisModal()" class="text-primary font-medium flex items-center">
+                        Demander un devis <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </button>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 border border-gray-200 transition duration-300">
+                    <div class="bg-primary w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-warehouse text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Dressing sur Mesure</h3>
+                    <p class="text-gray-600 mb-4">Conception et installation de dressing sur mesure optimisant l'espace et répondant à vos besoins spécifiques.</p>
+                    <button onclick="openDevisModal()" class="text-primary font-medium flex items-center">
+                        Demander un devis <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </button>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 border border-gray-200 transition duration-300">
+                    <div class="bg-primary w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-paint-roller text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Peinture</h3>
+                    <p class="text-gray-600 mb-4">Rénovation complète avec décoration intérieure, préparation des surfaces et finitions de qualité.</p>
+                    <button onclick="openDevisModal()" class="text-primary font-medium flex items-center">
+                        Demander un devis <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </button>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 border border-gray-200 transition duration-300">
+                    <div class="bg-primary w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-tools text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800">Rénovation Clé en Main</h3>
+                    <p class="text-gray-600 mb-4">Service complet de rénovation intérieure de A à Z avec coordination de tous les corps de métier.</p>
+                    <button onclick="openDevisModal()" class="text-primary font-medium flex items-center">
+                        Demander un devis <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Nos Réalisations</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://picsum.photos/600/400?random=1" alt="Parquet posé dans un salon" class="w-full h-64 object-cover transition duration-500 hover:scale-110" loading="lazy">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://picsum.photos/600/400?random=2" alt="Carrelage dans une salle de bain" class="w-full h-64 object-cover transition duration-500 hover:scale-110" loading="lazy">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://picsum.photos/600/400?random=3" alt="Dressing sur mesure" class="w-full h-64 object-cover transition duration-500 hover:scale-110" loading="lazy">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://picsum.photos/600/400?random=4" alt="Cloison en plaques de plâtre" class="w-full h-64 object-cover transition duration-500 hover:scale-110" loading="lazy">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://picsum.photos/600/400?random=5" alt="Peinture intérieure" class="w-full h-64 object-cover transition duration-500 hover:scale-110" loading="lazy">
+                </div>
+                <div class="overflow-hidden rounded-xl shadow-lg">
+                    <img src="https://picsum.photos/600/400?random=6" alt="Rénovation complète" class="w-full h-64 object-cover transition duration-500 hover:scale-110" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Ils nous ont fait confiance</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-16 h-16" />
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Marie Dubois</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Travail impeccable pour la pose de notre parquet dans le salon. Équipe professionnelle et respect des délais. Je recommande vivement !"</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-16 h-16" />
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Thomas Martin</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Le dressing sur mesure dépasse nos attentes. Qualité du matériau et finition parfaite. Devis clair et prix très compétitif."</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-gray-300 border-2 border-dashed rounded-xl w-16 h-16" />
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Sophie Lambert</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Rénovation complète de notre appartement. Très satisfaits de la peinture et du carrelage. Équipe sympathique et travail soigné."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-primary to-blue-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Prêt à transformer votre intérieur ?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Contactez-nous dès aujourd'hui pour un devis gratuit et personnalisé</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openDevisModal()" class="bg-secondary hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-file-invoice-dollar mr-2"></i> Demander un devis gratuit
+                </button>
+                <button onclick="openContactModal('call')" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-8 rounded-full text-lg transition duration-300">
+                    <i class="fas fa-phone-alt mr-2"></i> Nous appeler maintenant
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Expert Rénovation</h3>
+                    <p class="text-gray-400 mb-4">Spécialistes en pose de parquet, carrelage, placo, dressing sur mesure et peinture.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Nos Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Pose de Parquet</a></li>
+                        <li><a href="#" class="hover:text-white">Carrelage</a></li>
+                        <li><a href="#" class="hover:text-white">Placo & Cloisons</a></li>
+                        <li><a href="#" class="hover:text-white">Dressing sur Mesure</a></li>
+                        <li><a href="#" class="hover:text-white">Peinture</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+                            <span>123 Rue de la Rénovation, 75000 Paris</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3"></i>
+                            <span>01 23 45 67 89</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>contact@expert-renovation.fr</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Horaires</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex justify-between">
+                            <span>Lun - Ven:</span>
+                            <span>8h - 18h</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Samedi:</span>
+                            <span>9h - 12h</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Dimanche:</span>
+                            <span>Fermé</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Expert Rénovation. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <button onclick="openDevisModal()" class="floating-button fixed bottom-6 right-6 bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg z-50 hover:bg-blue-800 transition duration-300">
+        <i class="fas fa-file-invoice-dollar text-2xl"></i>
+    </button>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl w-full max-w-md">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Contactez-nous</h3>
+                    <button onclick="closeContactModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div id="contactCallContent" class="hidden">
+                    <p class="mb-4 text-gray-600">Appelez-nous directement pour une réponse immédiate</p>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                        <p class="text-lg font-bold text-primary flex items-center">
+                            <i class="fas fa-phone-alt mr-2"></i> 01 23 45 67 89
+                        </p>
+                    </div>
+                    <p class="text-sm text-gray-500">Du lundi au vendredi de 8h à 18h</p>
+                </div>
+                
+                <div id="contactEmailContent" class="hidden">
+                    <p class="mb-4 text-gray-600">Envoyez-nous un email et nous vous répondrons rapidement</p>
+                    <form id="emailForm">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="emailName">Nom</label>
+                            <input type="text" id="emailName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="emailAddress">Email</label>
+                            <input type="email" id="emailAddress" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="emailMessage">Message</label>
+                            <textarea id="emailMessage" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-800 text-white py-2 rounded-lg transition duration-300">Envoyer l'email</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Devis Modal -->
+    <div id="devisModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl w-full max-w-2xl">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Demande de Devis Gratuit</h3>
+                    <button onclick="closeDevisModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="devisForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2" for="devisName">Nom complet *</label>
+                            <input type="text" id="devisName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2" for="devisPhone">Téléphone *</label>
+                            <input type="tel" id="devisPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="devisEmail">Email</label>
+                        <input type="email" id="devisEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="devisAddress">Adresse du projet *</label>
+                        <input type="text" id="devisAddress" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Services souhaités *</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary">
+                                <span class="ml-2 text-gray-700">Parquet</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary">
+                                <span class="ml-2 text-gray-700">Carrelage</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary">
+                                <span class="ml-2 text-gray-700">Placo</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary">
+                                <span class="ml-2 text-gray-700">Dressing</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary">
+                                <span class="ml-2 text-gray-700">Peinture</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary">
+                                <span class="ml-2 text-gray-700">Autre</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="devisMessage">Détails du projet</label>
+                        <textarea id="devisMessage" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Surface, matériaux préférés, contraintes spécifiques..."></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="devisBudget">Budget approximatif (€)</label>
+                        <select id="devisBudget" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">Sélectionnez un budget</option>
+                            <option value="1000">Moins de 1 000€</option>
+                            <option value="2500">1 000€ - 2 500€</option>
+                            <option value="5000">2 500€ - 5 000€</option>
+                            <option value="10000">5 000€ - 10 000€</option>
+                            <option value="10001">Plus de 10 000€</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="devisTimeline">Délai souhaité</label>
+                        <select id="devisTimeline" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">Sélectionnez un délai</option>
+                            <option value="urgent">Urgent (1-2 semaines)</option>
+                            <option value="1month">Dans le mois</option>
+                            <option value="2months">Dans 2 mois</option>
+                            <option value="3months">Dans 3 mois ou plus</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-secondary hover:bg-orange-600 text-white py-3 rounded-lg font-bold transition duration-300">
+                        Envoyer ma demande de devis
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openContactModal(type) {
+            document.getElementById('contactModal').classList.remove('hidden');
+            document.getElementById('contactModal').classList.add('flex');
+            
+            if (type === 'call') {
+                document.getElementById('contactCallContent').classList.remove('hidden');
+                document.getElementById('contactEmailContent').classList.add('hidden');
+            } else {
+                document.getElementById('contactEmailContent').classList.remove('hidden');
+                document.getElementById('contactCallContent').classList.add('hidden');
+            }
+        }
+        
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.getElementById('contactModal').classList.remove('flex');
+        }
+        
+        function openDevisModal() {
+            document.getElementById('devisModal').classList.remove('hidden');
+            document.getElementById('devisModal').classList.add('flex');
+        }
+        
+        function closeDevisModal() {
+            document.getElementById('devisModal').classList.add('hidden');
+            document.getElementById('devisModal').classList.remove('flex');
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const contactModal = document.getElementById('contactModal');
+            const devisModal = document.getElementById('devisModal');
+            
+            if (event.target === contactModal) {
+                closeContactModal();
+            }
+            
+            if (event.target === devisModal) {
+                closeDevisModal();
+            }
+        }
+        
+        // Form submissions
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+            closeContactModal();
+            this.reset();
+        });
+        
+        document.getElementById('devisForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre demande de devis ! Nous vous contacterons très rapidement pour échanger en privé sur votre projet.');
+            closeDevisModal();
+            this.reset();
+        });
+        
+        // Prevent default link behavior
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
